@@ -8,9 +8,11 @@ const ACI: Record<string, number> = { CEN: 1, WALL: 7, WIN: 4, DOOR: 2, COL: 3, 
 
 function esc(s: string) {
   let out = '';
-  for (const ch of s) {
-    const c = ch.codePointAt(0)!;
-    out += c < 128 ? ch : `\\U+${c.toString(16).toUpperCase().padStart(4, '0')}`;
+  // TEXT는 한 줄이며 DXF의 유니코드 표기는 UTF-16 단위당 4자리다.
+  const line = s.replace(/[\r\n]+/g, ' ');
+  for (let i = 0; i < line.length; i++) {
+    const c = line.charCodeAt(i);
+    out += c < 128 ? line[i] : `\\U+${c.toString(16).toUpperCase().padStart(4, '0')}`;
   }
   return out;
 }
